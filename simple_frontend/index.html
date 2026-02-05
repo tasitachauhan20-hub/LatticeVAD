@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI-Generated Voice Detection – API Endpoint Tester</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>AI-Generated Voice Detection – API Endpoint Tester</h1>
+      <p>This endpoint tester allows participants to validate their API for the AI-Generated Voice Detection problem. Test authentication, request handling, audio input processing, and response structure by sending a sample voice input to your deployed API endpoint before final evaluation.</p>
+    </header>
+
+    <form id="testerForm" class="form">
+      <!-- Headers Section -->
+      <fieldset>
+        <legend>Headers <span class="required">*</span></legend>
+        <div class="form-group">
+          <label for="apiKey">x-api-key <span class="required">*</span></label>
+          <input type="text" id="apiKey" name="apiKey" placeholder="Enter x-api-key" required>
+        </div>
+      </fieldset>
+
+      <!-- Endpoint URL -->
+      <div class="form-group">
+        <label for="endpoint">Endpoint URL <span class="required">*</span></label>
+        <input type="url" id="endpoint" name="endpoint" placeholder="Enter endpoint url" required>
+      </div>
+
+      <!-- Request Body Section -->
+      <fieldset>
+        <legend>Request Body <span class="required">*</span></legend>
+        
+        <div class="form-group">
+          <label for="language">Language <span class="required">*</span></label>
+          <input type="text" id="language" name="language" placeholder="Enter language" required>
+          <small>Example: English, Tamil, Hindi, Malayalam, Telugu</small>
+        </div>
+
+        <div class="form-group">
+          <label for="audioFormat">Audio Format <span class="required">*</span></label>
+          <input type="text" id="audioFormat" name="audioFormat" value="mp3" readonly>
+        </div>
+
+        <div class="form-group">
+          <label for="audioBase64">Audio Base64 Format <span class="required">*</span></label>
+          <textarea id="audioBase64" name="audioBase64" placeholder="Enter audio base64 format" required rows="8"></textarea>
+          <small>Paste your MP3 audio file encoded in base64 format</small>
+        </div>
+      </fieldset>
+
+      <button type="submit" class="btn-primary">Test Endpoint</button>
+    </form>
+
+    <!-- Response Section -->
+    <div id="responseSection" class="response-section hidden">
+      <h2>Response</h2>
+      <div id="responseContent" class="response-content"></div>
+    </div>
+
+    <!-- Loading Indicator -->
+    <div id="loading" class="loading hidden">
+      <div class="spinner"></div>
+      <p>Testing endpoint...</p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
