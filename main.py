@@ -297,6 +297,23 @@ async def health():
     return {'status': 'ok', 'model_loaded': MODEL is not None, 'tf_available': TF_AVAILABLE}
 
 
+@app.get('/api/voice-detection')
+async def voice_detection_get():
+    """GET endpoint - redirects to show usage"""
+    return JSONResponse(
+        status_code=405,
+        content={
+            'status': 'error',
+            'message': 'Use POST method with JSON body containing: language, audioFormat (mp3), audioBase64',
+            'example': {
+                'language': 'en',
+                'audioFormat': 'mp3',
+                'audioBase64': '<base64-encoded-mp3-file>'
+            }
+        }
+    )
+
+
 @app.post('/api/voice-detection')
 async def voice_detection_api(request: VoiceDetectionRequest, x_api_key: Optional[str] = Header(None)):
     """
